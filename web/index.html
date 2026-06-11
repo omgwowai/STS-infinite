@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>STS 无限测试</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 构筑界面 -->
+  <div id="builder-screen" class="screen">
+    <div class="builder-wrap">
+      <h1>构筑卡组</h1>
+      <p class="hint">点击下方卡牌加入卡组（可重复）。点击右侧已选卡牌可移除。</p>
+
+      <div class="builder-cols">
+        <div class="builder-pool">
+          <h2>可用卡牌</h2>
+          <div class="pool-section">
+            <h3>攻击</h3>
+            <div id="pool-attacks"></div>
+          </div>
+          <div class="pool-section">
+            <h3>技能</h3>
+            <div id="pool-skills"></div>
+          </div>
+        </div>
+        <div class="builder-deck">
+          <h2>当前卡组（<span id="deck-count">0</span>）</h2>
+          <div id="deck-list"></div>
+        </div>
+      </div>
+
+      <div class="abilities-row">
+        <h2>能力（可多选）</h2>
+        <div id="ability-list"></div>
+      </div>
+
+      <div class="abilities-row">
+        <h2>遗物（可多选）</h2>
+        <div id="relic-list"></div>
+      </div>
+
+      <div class="builder-actions">
+        <button id="clear-btn" class="secondary">清空</button>
+        <button id="start-normal-btn">开始普通战斗</button>
+        <button id="start-heart-btn">开始心脏战斗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 战斗界面 -->
+  <div id="battle-screen" class="screen hidden">
+    <!-- 顶部状态条 -->
+    <div class="top-bar">
+      <div class="stat"><span class="label">当前敌人</span><span id="enemy">普通</span></div>
+      <div class="stat"><span class="label">生命</span><span id="hp">-</span></div>
+      <div class="stat"><span class="label">格挡</span><span id="block">0</span></div>
+      <div class="stat damage"><span class="label">累计伤害</span><span id="damage">0</span></div>
+      <div class="stat"><span class="label">Buff</span><span id="buffs">无</span></div>
+      <button id="back-btn" class="secondary">返回构筑</button>
+    </div>
+
+    <!-- 遗物条 -->
+    <div class="status-row">
+      <span class="row-label">遗物</span>
+      <div id="relics" class="row-items"></div>
+    </div>
+    <!-- 能力条 -->
+    <div class="status-row">
+      <span class="row-label">能力</span>
+      <div id="abilities" class="row-items"></div>
+    </div>
+
+    <!-- 中央：抽牌堆 + 能量 / 战斗 log + 提示 / 弃牌堆 -->
+    <div class="middle">
+      <div class="left-col">
+        <div class="pile">
+          <div class="pile-label">抽牌堆</div>
+          <div class="pile-count" id="draw-count">0</div>
+        </div>
+        <div class="energy-orb">
+          <span class="energy-label">能量</span>
+          <span id="energy">-</span>
+        </div>
+      </div>
+      <div class="middle-center">
+        <aside id="log-panel">
+          <h3>战斗 Log</h3>
+          <ol id="log"></ol>
+        </aside>
+        <div id="message" class="message"></div>
+      </div>
+      <div class="right-col">
+        <div class="pile">
+          <div class="pile-label">弃牌堆</div>
+          <div class="pile-count" id="discard-count">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部手牌 -->
+    <div id="hand"></div>
+
+    <!-- 胜利弹窗 -->
+    <div id="win-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>🎉 无限达成！</h2>
+        <div id="win-score"></div>
+        <div id="win-detail"></div>
+        <p id="win-text"></p>
+        <div class="modal-actions">
+          <button id="win-ok">继续体验</button>
+          <button id="win-back" class="secondary">返回构筑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
